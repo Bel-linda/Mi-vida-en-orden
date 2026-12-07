@@ -1,0 +1,16 @@
+{
+  "name": "Mi vida en orden",
+  "short_name": "Mi vida",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3fbf1",
+  "theme_color": "#dff2df",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

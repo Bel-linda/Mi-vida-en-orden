@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#dff2df"><meta name="description" content="Mi vida en orden: pequeños pasos, grandes logros.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Mi vida en orden</title>
+<style>
+:root{--green:#dff2df;--green2:#bfe4c5;--purple:#e8def8;--pink:#f9dce8;--ink:#51465b;--muted:#82768b;--white:#fffdfd;--line:#eee5ef;--shadow:0 8px 24px #78678b18}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f3fbf1,#fbf3fa 60%,#fff7f4);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:85px}
+header{padding:22px 18px 16px;background:linear-gradient(110deg,#dff2df,#eee5fb 60%,#f9e1eb);border-radius:0 0 28px 28px;box-shadow:var(--shadow)}
+.top{display:flex;align-items:center;gap:12px}.bear{width:76px;height:76px;flex:none}h1{font-size:25px;line-height:1.05;margin:0 0 5px;color:#665477}header p{margin:0;color:#766b7d;font-size:13px}.date{margin-top:14px;font-weight:650;font-size:13px}
+main{max-width:760px;margin:auto;padding:16px}.greeting{background:#fffdfdcc;border:1px solid #fff;border-radius:20px;padding:15px;margin-bottom:14px;box-shadow:var(--shadow)}
+.greeting strong{display:block;font-size:17px}.greeting small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{border:0;border-radius:18px;padding:15px 12px;text-align:left;color:var(--ink);min-height:88px;box-shadow:var(--shadow);font:inherit;cursor:pointer}.tile b{display:block;font-size:15px;margin-top:5px}.tile span{font-size:22px}.tile small{color:#766b7d}.t1{background:#e2f2e2}.t2{background:#eee5fb}.t3{background:#fbe4ec}.t4{background:#f8efd9}.t5{background:#e1eff8}.t6{background:#f4e8f5}.t7{background:#e7f1e9}.t8{background:#fae9df}.t9{background:#e9e4f7}.t10{background:#fce8ee}
+section.panel{display:none;background:#fffdfd;border:1px solid #fff;border-radius:20px;padding:16px;margin-top:14px;box-shadow:var(--shadow)}section.panel.active{display:block}
+.panel h2{margin:0 0 12px;font-size:20px;color:#6b587d}.back{border:0;background:#f1eafa;color:#665477;padding:8px 12px;border-radius:12px;margin-bottom:12px}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}input,textarea,select{width:100%;border:1px solid #e9dfeb;background:#fff;padding:11px;border-radius:12px;color:var(--ink);font:inherit}textarea{min-height:75px;resize:vertical}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.btn{border:0;border-radius:12px;background:#dff0df;color:#4d6652;font-weight:700;padding:10px 13px;margin-top:10px;cursor:pointer}.btn.purple{background:#eee5fb;color:#665477}.btn.pink{background:#f9e1eb;color:#8a536b}.list{margin-top:12px;display:grid;gap:8px}.item{background:#faf7fb;border:1px solid #f0e8f1;padding:10px 11px;border-radius:13px;display:flex;align-items:center;gap:9px}.item .txt{flex:1;min-width:0;overflow-wrap:anywhere}.item.done .txt{text-decoration:line-through;color:#a49aa8}.item small{display:block;color:var(--muted)}.del{border:0;background:#f9e4eb;color:#925d73;border-radius:9px;padding:6px 9px}
+.progress{height:10px;background:#f0eaf2;border-radius:20px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,#a9d8ae,#c7afe9,#efb7cf);width:0}
+.stat{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}.empty{color:#978b9d;font-size:13px;padding:8px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffdf2ed;backdrop-filter:blur(10px);border-top:1px solid #eee5ef;padding:9px max(12px,env(safe-area-inset-left)) calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;z-index:5}nav button{border:0;background:none;color:#776a80;font-size:11px;display:grid;justify-items:center;gap:2px}nav span{font-size:20px}
+footer{text-align:center;color:#9a8fa0;font-size:11px;padding:22px 10px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}main{padding:22px}.tile{min-height:100px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+<svg class="bear" viewBox="0 0 100 100" aria-label="Osito tierno"><circle cx="24" cy="23" r="17" fill="#c99b7c"/><circle cx="76" cy="23" r="17" fill="#c99b7c"/><circle cx="24" cy="23" r="9" fill="#f3d5d2"/><circle cx="76" cy="23" r="9" fill="#f3d5d2"/><ellipse cx="50" cy="55" rx="36" ry="37" fill="#e8c6a9"/><ellipse cx="50" cy="66" rx="20" ry="15" fill="#fff0df"/><circle cx="38" cy="49" r="3.5" fill="#51465b"/><circle cx="62" cy="49" r="3.5" fill="#51465b"/><ellipse cx="50" cy="61" rx="4" ry="3" fill="#8b6470"/><path d="M45 67q5 6 10 0" fill="none" stroke="#8b6470" stroke-width="2" stroke-linecap="round"/><circle cx="30" cy="61" r="6" fill="#f2aebd" opacity=".7"/><circle cx="70" cy="61" r="6" fill="#f2aebd" opacity=".7"/><path d="M70 9l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#b9a1e2"/></svg>
+<div><h1>Mi vida<br>en orden</h1><p>Pequeños pasos, grandes logros. 🌈</p></div></div><div class="date" id="today"></div></header>
+<main>
+<div id="home">
+<div class="greeting"><strong>¡Hola! Hoy cuenta. 💚</strong><small>Organizarte sin agobiarte: elige un pasito y empieza.</small><div class="stat"><span>Avance de mis tareas</span><b id="overall">0%</b></div><div class="progress"><i id="overallbar"></i></div></div>
+<div class="grid">
+<button class="tile t1" onclick="show('day')"><span>☀️</span><b>Mi día a día</b><small>Lo importante de hoy</small></button>
+<button class="tile t2" onclick="show('week')"><span>🗓️</span><b>Mi semana</b><small>Mis 3 prioridades</small></button>
+<button class="tile t3" onclick="show('goals')"><span>🎯</span><b>Metas mensuales</b><small>Un paso a la vez</small></button>
+<button class="tile t4" onclick="show('shopping')"><span>🛍️</span><b>Lista de compras</b><small>Que no se olvide nada</small></button>
+<button class="tile t5" onclick="show('habits')"><span>🌱</span><b>Mis hábitos</b><small>Pequeñas rutinas</small></button>
+<button class="tile t6" onclick="show('money')"><span>💰</span><b>Mis finanzas</b><small>Gastos y ahorros</small></button>
+<button class="tile t7" onclick="show('projects')"><span>💡</span><b>Ideas y proyectos</b><small>Sin empezar todo a la vez</small></button>
+<button class="tile t8" onclick="show('wins')"><span>🏆</span><b>Mis logros</b><small>También cuenta lo pequeño</small></button>
+<button class="tile t9" onclick="show('review')"><span>🌷</span><b>Revisión mensual</b><small>Aprender sin culpas</small></button>
+<button class="tile t10" onclick="show('notes')"><span>💗</span><b>Mi desahogo</b><small>Vaciar la mente</small></button>
+</div></div>
+<section class="panel" id="day"><button class="back" onclick="home()">← Inicio</button><h2>☀️ Mi día a día</h2><label>¿Qué necesito hacer hoy?</label><input id="dayInput" placeholder="Ej. Llamar, ordenar, terminar..."><button class="btn" onclick="addTask('day')">Agregar tarea</button><div class="list" id="dayList"></div></section>
+<section class="panel" id="week"><button class="back" onclick="home()">← Inicio</button><h2>🗓️ Mi semana en marcha</h2><p class="empty">Elige solo tres prioridades importantes. No hace falta resolverlo todo hoy. 😉</p><label>Mis 3 prioridades</label><div id="weekInputs"></div><label>Otras cosas pendientes</label><input id="weekInput" placeholder="Una cosa a la vez..."><button class="btn" onclick="addTask('week')">Agregar pendiente</button><div class="list" id="weekList"></div></section>
+<section class="panel" id="goals"><button class="back" onclick="home()">← Inicio</button><h2>🎯 Mis metas mensuales</h2><label>Mi meta</label><input id="goalInput" placeholder="¿Qué quiero conseguir?"><label>Primer paso</label><input id="goalStep" placeholder="La acción más pequeña"><button class="btn" onclick="addGoal()">Guardar meta</button><div class="list" id="goalList"></div></section>
+<section class="panel" id="shopping"><button class="back" onclick="home()">← Inicio</button><h2>🛍️ Lista de compras</h2><label>Lista</label><select id="shopCategory"><option>Hogar</option><option>Personal</option><option>Niños</option><option>Trabajo</option><option>Más adelante</option></select><div class="row"><input id="shopInput" placeholder="¿Qué necesitas comprar?"><button class="btn" onclick="addShopping()">Añadir</button></div><div class="list" id="shopList"></div></section>
+<section class="panel" id="habits"><button class="back" onclick="home()">← Inicio</button><h2>🌱 Mis hábitos</h2><p class="empty">Marca lo que logres hoy. Si ayer no salió, hoy puedes volver a intentarlo. 💚</p><label>Nuevo hábito</label><div class="row"><input id="habitInput" placeholder="Ej. Leer 10 minutos"><button class="btn" onclick="addHabit()">Añadir</button></div><div class="list" id="habitList"></div></section>
+<section class="panel" id="money"><button class="back" onclick="home()">← Inicio</button><h2>💰 Mi pequeño control financiero</h2><div class="row"><div><label>Tipo</label><select id="moneyType"><option>Ingreso</option><option>Gasto</option><option>Ahorro</option></select></div><div><label>Importe</label><input id="moneyAmount" type="number" min="0" step="0.01" placeholder="0.00"></div></div><label>Concepto</label><input id="moneyNote" placeholder="¿En qué fue?"><button class="btn" onclick="addMoney()">Registrar</button><div id="moneySummary" class="greeting"></div><div class="list" id="moneyList"></div></section>
+<section class="panel" id="projects"><button class="back" onclick="home()">← Inicio</button><h2>💡 Ideas y proyectos</h2><p class="empty">Tu cabeza puede tener mil ideas; tus manos trabajan en una o dos a la vez. 😂</p><label>Idea o proyecto</label><input id="projectInput" placeholder="Anota tu idea aquí"><label>Estado</label><select id="projectStatus"><option>Idea para después</option><option>En marcha</option><option>Terminado</option></select><button class="btn" onclick="addProject()">Guardar</button><div class="list" id="projectList"></div></section>
+<section class="panel" id="wins"><button class="back" onclick="home()">← Inicio</button><h2>🏆 Mis pequeños logros</h2><label>Hoy me siento orgullosa porque...</label><textarea id="winInput" placeholder="Aunque parezca pequeño, cuenta..."></textarea><button class="btn" onclick="addWin()">Guardar logro</button><div class="list" id="winList"></div></section>
+<section class="panel" id="review"><button class="back" onclick="home()">← Inicio</button><h2>🌷 Mi revisión mensual</h2><label>¿Qué conseguí?</label><textarea id="r1"></textarea><label>¿Qué quedó pendiente y por qué?</label><textarea id="r2"></textarea><label>¿Qué puedo mejorar?</label><textarea id="r3"></textarea><label>¿De qué me siento orgullosa?</label><textarea id="r4"></textarea><button class="btn" onclick="saveReview()">Guardar revisión</button><p id="reviewSaved" class="empty"></p></section>
+<section class="panel" id="notes"><button class="back" onclick="home()">← Inicio</button><h2>💗 Mi rincón de desahogo</h2><p class="empty">Aquí no hay tareas ni juicios. Solo escribe lo que tengas en la cabeza.</p><textarea id="notesText" placeholder="Suelta aquí tus pensamientos..."></textarea><button class="btn" onclick="saveNotes()">Guardar mis palabras</button><p id="notesSaved" class="empty"></p></section>
+<section class="panel" id="backup"><button class="back" onclick="home()">← Inicio</button><h2>🔐 Mis datos y respaldo</h2><p>Tu información se guarda en este navegador de tu teléfono. Exporta una copia de seguridad de vez en cuando, especialmente antes de cambiar de teléfono o borrar los datos del navegador.</p><button class="btn" onclick="exportData()">Descargar copia de seguridad</button><label>Restaurar una copia</label><input type="file" id="restoreFile" accept="application/json"><button class="btn purple" onclick="importData()">Restaurar datos</button><p class="empty">La copia incluye tus tareas, metas, listas y notas.</p></section>
+<footer>Hecho con cariño para ti y tu osito. 🧸<br>Un día a la vez. Un pasito cuenta.</footer>
+</main>
+<nav><button onclick="home()"><span>🏠</span>Inicio</button><button onclick="show('day')"><span>☀️</span>Hoy</button><button onclick="show('week')"><span>🗓️</span>Semana</button><button onclick="show('shopping')"><span>🛍️</span>Compras</button><button onclick="show('backup')"><span>🔐</span>Respaldo</button></nav>
+<script>
+const KEY='miVidaEnOrden_v1';let data=JSON.parse(localStorage.getItem(KEY)||'{}');
+function save(){localStorage.setItem(KEY,JSON.stringify(data));updateProgress()}
+function arr(k){if(!Array.isArray(data[k]))data[k]=[];return data[k]}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function todayKey(){return new Date().toLocaleDateString('en-CA')}
+function show(id){document.getElementById('home').style.display='none';document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');render()}
+function home(){document.getElementById('home').style.display='block';document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));render()}
+function addTask(k){let el=document.getElementById(k==='day'?'dayInput':'weekInput'),v=el.value.trim();if(!v)return;arr(k+'Tasks').push({text:v,done:false,date:todayKey()});el.value='';save();render()}
+function renderTasks(k,id){let a=arr(k+'Tasks');document.getElementById(id).innerHTML=a.length?a.map((x,i)=>`<div class="item ${x.done?'done':''}"><input style="width:auto" type="checkbox" ${x.done?'checked':''} onchange="toggle('${k}Tasks',${i})"><div class="txt">${esc(x.text)}<small>${x.date||''}</small></div><button class="del" onclick="removeItem('${k}Tasks',${i})">×</button></div>`).join(''):'<div class="empty">Todavía no hay nada aquí. ¡Puedes empezar con una sola cosa!</div>'}
+function toggle(k,i){data[k][i].done=!data[k][i].done;save();render()}
+function removeItem(k,i){data[k].splice(i,1);save();render()}
+function addGoal(){let v=goalInput.value.trim();if(!v)return;arr('goals').push({text:v,step:goalStep.value,done:false});goalInput.value='';goalStep.value='';save();render()}
+function addShopping(){let v=shopInput.value.trim();if(!v)return;arr('shopping').push({text:v,cat:shopCategory.value,done:false});shopInput.value='';save();render()}
+function addHabit(){let v=habitInput.value.trim();if(!v)return;arr('habits').push({text:v,days:{}});habitInput.value='';save();render()}
+function addMoney(){let amount=Number(moneyAmount.value);if(!amount||amount<0)return;arr('money').push({type:moneyType.value,amount,note:moneyNote.value,date:todayKey()});moneyAmount.value='';moneyNote.value='';save();render()}
+function addProject(){let v=projectInput.value.trim();if(!v)return;arr('projects').push({text:v,status:projectStatus.value});projectInput.value='';save();render()}
+function addWin(){let v=winInput.value.trim();if(!v)return;arr('wins').unshift({text:v,date:todayKey()});winInput.value='';save();render()}
+function render(){renderTasks('day','dayList');renderTasks('week','weekList');
+goalList.innerHTML=arr('goals').map((x,i)=>`<div class="item ${x.done?'done':''}"><input style="width:auto" type="checkbox" ${x.done?'checked':''} onchange="data.goals[${i}].done=this.checked;save();render()"><div class="txt"><b>${esc(x.text)}</b><small>Primer paso: ${esc(x.step||'Por definir')}</small></div><button class="del" onclick="removeItem('goals',${i})">×</button></div>`).join('')||'<div class="empty">Tus metas empiezan aquí. ✨</div>';
+shopList.innerHTML=arr('shopping').map((x,i)=>`<div class="item ${x.done?'done':''}"><input style="width:auto" type="checkbox" ${x.done?'checked':''} onchange="data.shopping[${i}].done=this.checked;save();render()"><div class="txt">${esc(x.text)}<small>${esc(x.cat)}</small></div><button class="del" onclick="removeItem('shopping',${i})">×</button></div>`).join('')||'<div class="empty">Lista despejada. Por ahora. 🛒</div>';
+habitList.innerHTML=arr('habits').map((x,i)=>`<div class="item"><input style="width:auto" type="checkbox" ${x.days[todayKey()]?'checked':''} onchange="data.habits[${i}].days[todayKey()]=this.checked;save();render()"><div class="txt">${esc(x.text)}<small>Marcado hoy: ${x.days[todayKey()]?'¡Sí!':'Todavía no'}</small></div><button class="del" onclick="removeItem('habits',${i})">×</button></div>`).join('')||'<div class="empty">Empieza con un hábito pequeño.</div>';
+let inc=arr('money').filter(x=>x.type==='Ingreso').reduce((s,x)=>s+x.amount,0),out=arr('money').filter(x=>x.type==='Gasto').reduce((s,x)=>s+x.amount,0),sav=arr('money').filter(x=>x.type==='Ahorro').reduce((s,x)=>s+x.amount,0);
+moneySummary.innerHTML=`<b>Resumen registrado</b><br>Ingresos: ${inc.toFixed(2)} · Gastos: ${out.toFixed(2)} · Ahorros: ${sav.toFixed(2)}<br><b>Balance (ingresos − gastos): ${(inc-out).toFixed(2)}</b>`;
+moneyList.innerHTML=arr('money').slice().reverse().map(x=>`<div class="item"><div class="txt"><b>${esc(x.type)} · ${x.amount.toFixed(2)}</b><small>${esc(x.note)} · ${x.date}</small></div></div>`).join('');
+projectList.innerHTML=arr('projects').map((x,i)=>`<div class="item"><div class="txt"><b>${esc(x.text)}</b><small>${esc(x.status)}</small></div><button class="del" onclick="removeItem('projects',${i})">×</button></div>`).join('')||'<div class="empty">Todas tus ideas tienen un lugar.</div>';
+winList.innerHTML=arr('wins').map(x=>`<div class="item"><div class="txt">🌟 ${esc(x.text)}<small>${x.date}</small></div></div>`).join('')||'<div class="empty">Aquí iremos celebrando tus avances.</div>';
+if(data.notes!==undefined)notesText.value=data.notes;
+if(data.review){['r1','r2','r3','r4'].forEach((id,i)=>document.getElementById(id).value=data.review[i]||'')}
+}
+function saveNotes(){data.notes=notesText.value;save();notesSaved.textContent='Tus palabras están guardadas. 💗'}
+function saveReview(){data.review=['r1','r2','r3','r4'].map(id=>document.getElementById(id).value);save();reviewSaved.textContent='Revisión guardada. ¡Gracias por mirar tu mes con cariño!'}
+function updateProgress(){let all=[...arr('dayTasks'),...arr('weekTasks'),...arr('goals')];let pct=all.length?Math.round(all.filter(x=>x.done).length/all.length*100):0;overall.textContent=pct+'%';overallbar.style.width=pct+'%'}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mi-vida-en-orden-respaldo.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(){let f=restoreFile.files[0];if(!f)return alert('Elige primero un archivo de respaldo.');let r=new FileReader();r.onload=()=>{try{data=JSON.parse(r.result);save();render();alert('¡Respaldo restaurado!')}catch(e){alert('No se pudo leer el archivo.')}};r.readAsText(f)}
+document.getElementById('today').textContent=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+// three weekly focus fields
+weekInputs.innerHTML=[1,2,3].map(n=>`<label>Prioridad ${n}</label><input id="priority${n}" placeholder="Mi objetivo importante ${n}">`).join('');
+// Save priorities when changed
+[1,2,3].forEach(n=>{let el=document.getElementById('priority'+n);el.value=(data.priorities||[])[n-1]||'';el.addEventListener('change',()=>{data.priorities=data.priorities||[];data.priorities[n-1]=el.value;save()})});
+render();updateProgress();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

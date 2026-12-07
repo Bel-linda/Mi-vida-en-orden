@@ -1,0 +1,18 @@
+MI VIDA EN ORDEN — primera versión
+
+Archivos:
+- index.html: aplicación
+- manifest.webmanifest y icon.svg: identidad instalable
+- sw.js: caché para uso sin conexión
+
+IMPORTANTE:
+Para instalarla como aplicación web (PWA) en Android y activar el modo sin conexión, los archivos deben publicarse en un sitio HTTPS. Abrir index.html como archivo local permite probarla, pero no activa la instalación PWA.
+
+Uso:
+1. Publica el contenido de esta carpeta en un hosting HTTPS estático.
+2. Abre la dirección desde Chrome en Android.
+3. Menú ⋮ > "Instalar aplicación" o "Añadir a pantalla de inicio".
+
+Los datos se guardan localmente en el navegador del dispositivo. Usa "Respaldo" para descargar una copia JSON. No borres los datos del navegador sin exportar antes una copia.
+
+Esta es una primera versión funcional; todavía no sincroniza automáticamente entre teléfonos.
